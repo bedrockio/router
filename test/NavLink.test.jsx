@@ -1,5 +1,5 @@
-import '@testing-library/jest-dom';
 import { render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 
 import { navigate, setLocation } from './utils';
 import { BrowserRouter, NavLink, Route, Routes } from '../src';
@@ -21,24 +21,24 @@ describe('NavLink', () => {
     const shop = page.getByRole('link', { name: 'Shop' });
     const shops = page.getByRole('link', { name: 'Shops' });
 
-    expect(shop).not.toHaveAttribute('aria-current');
-    expect(shops).not.toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(false);
+    expect(shops.hasAttribute('aria-current')).toBe(false);
 
     await navigate('/shop');
-    expect(shop).toHaveAttribute('aria-current');
-    expect(shops).not.toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(true);
+    expect(shops.hasAttribute('aria-current')).toBe(false);
 
     await navigate('/shops');
-    expect(shop).not.toHaveAttribute('aria-current');
-    expect(shops).toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(false);
+    expect(shops.hasAttribute('aria-current')).toBe(true);
 
     await navigate('/shops/1');
-    expect(shop).not.toHaveAttribute('aria-current');
-    expect(shops).toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(false);
+    expect(shops.hasAttribute('aria-current')).toBe(true);
 
     await navigate('/other');
-    expect(shop).not.toHaveAttribute('aria-current');
-    expect(shops).not.toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(false);
+    expect(shops.hasAttribute('aria-current')).toBe(false);
   });
 
   it('should correctly match precise NavLink', async () => {
@@ -61,24 +61,24 @@ describe('NavLink', () => {
     const shop = page.getByRole('link', { name: 'Shop' });
     const shops = page.getByRole('link', { name: 'Shops' });
 
-    expect(shop).not.toHaveAttribute('aria-current');
-    expect(shops).not.toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(false);
+    expect(shops.hasAttribute('aria-current')).toBe(false);
 
     await navigate('/shop');
-    expect(shop).toHaveAttribute('aria-current');
-    expect(shops).not.toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(true);
+    expect(shops.hasAttribute('aria-current')).toBe(false);
 
     await navigate('/shops');
-    expect(shop).not.toHaveAttribute('aria-current');
-    expect(shops).toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(false);
+    expect(shops.hasAttribute('aria-current')).toBe(true);
 
     await navigate('/shops/1');
-    expect(shop).not.toHaveAttribute('aria-current');
-    expect(shops).not.toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(false);
+    expect(shops.hasAttribute('aria-current')).toBe(false);
 
     await navigate('/other');
-    expect(shop).not.toHaveAttribute('aria-current');
-    expect(shops).not.toHaveAttribute('aria-current');
+    expect(shop.hasAttribute('aria-current')).toBe(false);
+    expect(shops.hasAttribute('aria-current')).toBe(false);
   });
 
   it('should allow NavLink outside the main context', async () => {
@@ -112,6 +112,6 @@ describe('NavLink', () => {
     );
 
     const otherLink = page.getByRole('link', { name: 'Other' });
-    expect(otherLink).not.toHaveAttribute('aria-current');
+    expect(otherLink.hasAttribute('aria-current')).toBe(false);
   });
 });

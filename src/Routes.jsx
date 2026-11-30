@@ -8,8 +8,8 @@ import {
   useMemo,
 } from 'react';
 
-import { RouterContext } from './context.js';
-import useLocation from './useLocation.js';
+import { RouterContext } from './context';
+import useLocation from './useLocation';
 
 const OPTIONAL_REG = /\/:(\w+)\?/g;
 

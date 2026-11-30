@@ -1,5 +1,5 @@
-import history from './history.js';
-import useLocation from './useLocation.js';
+import history from './history';
+import useLocation from './useLocation';
 
 export function withRouter(Component) {
   function push(path, state) {

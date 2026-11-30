@@ -1,5 +1,5 @@
-import '@testing-library/jest-dom';
 import { render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 
 import { navigate, setLocation } from './utils';
 import { BrowserRouter, Route, Routes, useLocation } from '../src';
@@ -22,7 +22,7 @@ describe('useLocation', () => {
     );
 
     const shop = page.getByRole('shop');
-    expect(shop.textContent).toBe('href: http://localhost/shops');
+    expect(shop.textContent).toBe('href: http://localhost:3000/shops');
   });
 
   it('should be able to access state', async () => {

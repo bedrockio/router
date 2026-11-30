@@ -1,3 +1,9 @@
+## 0.6.0
+
+- Link `preventDefault` fix.
+- Moved to pnpm.
+- Moved to vitest.
+
 ## 0.5.0
 
 - Allow `back` prop in link with fallback.

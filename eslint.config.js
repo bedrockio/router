@@ -1,7 +1,2 @@
-import {
-  jest,
-  nodeImports,
-  react,
-  recommended,
-} from '@bedrockio/eslint-plugin';
-export default [jest, react, recommended, nodeImports];
+import { nodeImports, react, recommended } from '@bedrockio/eslint-plugin';
+export default [react, recommended, nodeImports];

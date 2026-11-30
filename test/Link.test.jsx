@@ -1,5 +1,5 @@
-import '@testing-library/jest-dom';
 import { fireEvent, render } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
 import { setLocation } from './utils';
 import { BrowserRouter, Link } from '../src';
@@ -21,10 +21,29 @@ describe('Link', () => {
       metaKey: true,
     });
 
-    const preventDefaultSpy = jest.spyOn(clickEvent, 'preventDefault');
+    const preventDefaultSpy = vi.spyOn(clickEvent, 'preventDefault');
 
     fireEvent(link, clickEvent);
 
     expect(preventDefaultSpy).not.toHaveBeenCalled();
+  });
+
+  it('should not route when onClick calls preventDefault', () => {
+    setLocation('/');
+    const page = render(
+      <BrowserRouter>
+        <Link
+          to="/shop"
+          onClick={(evt) => {
+            evt.preventDefault();
+          }}>
+          Shop
+        </Link>
+      </BrowserRouter>,
+    );
+
+    fireEvent.click(page.getByRole('link', { name: 'Shop' }));
+
+    expect(window.location.pathname).toBe('/');
   });
 });

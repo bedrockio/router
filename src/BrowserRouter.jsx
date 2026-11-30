@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
-import QueryParams from './QueryParams.js';
-import { RouterContext } from './context.js';
-import useNavigate from './useNavigate.js';
+import QueryParams from './QueryParams';
+import { RouterContext } from './context';
+import useNavigate from './useNavigate';
 
 /**
  * Browser router using history API.

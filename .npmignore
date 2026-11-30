@@ -2,7 +2,6 @@
 tsconfig.json
 jsconfig.json
 eslint.config.*
-babel.config.*
-jest.config.*
+vitest.config.*
 scripts
 test

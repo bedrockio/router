@@ -1,4 +1,4 @@
-import { useRouter } from './context.js';
+import { useRouter } from './context';
 
 export default function useLocation() {
   // @ts-ignore

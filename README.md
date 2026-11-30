@@ -24,7 +24,7 @@ A simplified browser router for React applications.
 ## Install
 
 ```bash
-yarn install @bedrockio/router
+pnpm add @bedrockio/router
 ```
 
 ## Dependencies
@@ -32,7 +32,7 @@ yarn install @bedrockio/router
 Peer dependencies must be installed:
 
 ```bash
-yarn install react react-dom
+pnpm add react react-dom
 ```
 
 ## Overview

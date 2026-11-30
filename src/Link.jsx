@@ -1,4 +1,4 @@
-import useNavigate from './useNavigate.js';
+import useNavigate from './useNavigate';
 
 /**
  * A link for client-side routing.
@@ -13,6 +13,10 @@ export default function Link(props) {
   const { to, back, ...rest } = props;
 
   const navigate = useNavigate();
+
+  function canNavigate(evt) {
+    return !isModifiedEvent(evt) && !evt.defaultPrevented;
+  }
 
   function isModifiedEvent(evt) {
     return evt.altKey || evt.ctrlKey || evt.metaKey || evt.shiftKey;
@@ -46,7 +50,8 @@ export default function Link(props) {
   }
 
   function onClick(evt) {
-    if (!isModifiedEvent(evt)) {
+    props.onClick?.(evt);
+    if (canNavigate(evt)) {
       evt.preventDefault();
 
       if (canGoBack()) {
@@ -55,7 +60,6 @@ export default function Link(props) {
         navigate(to);
       }
     }
-    props.onClick?.(evt);
   }
 
   return <a {...rest} href={getHref()} onClick={onClick} />;

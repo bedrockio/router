@@ -1,4 +1,4 @@
-import { RouterContext } from './context.js';
+import { RouterContext } from './context';
 
 /**
  * Static router for SSR and SSG.

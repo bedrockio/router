@@ -1,4 +1,4 @@
-import history from './history.js';
+import history from './history';
 
 /**
  * Pushes a new entry onto the session history stack.

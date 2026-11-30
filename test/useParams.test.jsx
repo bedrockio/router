@@ -1,5 +1,5 @@
-import '@testing-library/jest-dom';
 import { render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 
 import { navigate, setLocation } from './utils';
 import { BrowserRouter, Route, Routes, useParams } from '../src';

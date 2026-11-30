@@ -1,9 +1,9 @@
 import { compile } from 'path-to-regexp';
 import { useEffect } from 'react';
 
-import useLocation from './useLocation.js';
-import useNavigate from './useNavigate.js';
-import useParams from './useParams.js';
+import useLocation from './useLocation';
+import useNavigate from './useNavigate';
+import useParams from './useParams';
 
 const DEFAULT_STORAGE_KEY = 'redirectUrl';
 

@@ -1,5 +1,5 @@
-import Link from './Link.js';
-import useLocation from './useLocation.js';
+import Link from './Link';
+import useLocation from './useLocation';
 
 /**
  * A navigational link for client-side routing.

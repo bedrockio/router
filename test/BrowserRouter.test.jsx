@@ -1,5 +1,5 @@
-import '@testing-library/jest-dom';
 import { render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 
 import { navigate, setLocation } from './utils';
 import { BrowserRouter, Route, Routes } from '../src';
@@ -13,8 +13,7 @@ describe('BrowserRouter', () => {
         </Routes>
       </BrowserRouter>,
     );
-    const div = await page.getByText('Splat');
-    expect(div).toBeInTheDocument();
+    expect(page.queryByText('Splat')).not.toBeNull();
   });
 
   it('should find the root page', async () => {
@@ -27,8 +26,7 @@ describe('BrowserRouter', () => {
         </Routes>
       </BrowserRouter>,
     );
-    const div = await page.getByText('Root');
-    expect(div).toBeInTheDocument();
+    expect(page.queryByText('Root')).not.toBeNull();
   });
 
   it('should find an individual page', async () => {
@@ -41,13 +39,10 @@ describe('BrowserRouter', () => {
         </Routes>
       </BrowserRouter>,
     );
-    const div = await page.getByText('Page');
-    expect(div).toBeInTheDocument();
+    expect(page.queryByText('Page')).not.toBeNull();
   });
 
   it('should render a root page with a catch-all at the end', async () => {
-    let div;
-
     setLocation('/');
 
     const page = render(
@@ -59,18 +54,14 @@ describe('BrowserRouter', () => {
       </BrowserRouter>,
     );
 
-    div = await page.getByText('Dashboard');
-    expect(div).toBeInTheDocument();
+    expect(page.queryByText('Dashboard')).not.toBeNull();
 
     await navigate('/other');
 
-    div = await page.getByText('Not Found');
-    expect(div).toBeInTheDocument();
+    expect(page.queryByText('Not Found')).not.toBeNull();
   });
 
   it('should nesting routers', async () => {
-    let div;
-
     setLocation('/shops/1');
 
     const page = render(
@@ -87,8 +78,7 @@ describe('BrowserRouter', () => {
       </BrowserRouter>,
     );
 
-    div = await page.getByText('Shop 1');
-    expect(div).toBeInTheDocument();
+    expect(page.queryByText('Shop 1')).not.toBeNull();
   });
 
   it('should throw error when context not provided', async () => {
