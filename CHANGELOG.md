@@ -1,3 +1,8 @@
+## 0.7.0
+
+- Added `base` to `BrowserRouter`.
+- Removed `subdomain`.
+
 ## 0.6.0
 
 - Link `preventDefault` fix.

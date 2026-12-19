@@ -99,6 +99,20 @@ function App() {
 
 Automatically scrolls to top on navigation and listens to history changes.
 
+#### Props
+
+- `base` - The path the app is served under, e.g. `"/members"`. Links, redirects
+  and `navigate` are written from `/` and go to paths under the base;
+  `useLocation` and `Routes` see the path without it. A base of `"/"` is the
+  same as none.
+
+```jsx
+<BrowserRouter base="/members">
+  {/* Goes to /members/settings */}
+  <Link to="/settings">Settings</Link>
+</BrowserRouter>
+```
+
 ### StaticRouter
 
 Provides static routing context for server-side rendering (SSR) or static site
@@ -111,6 +125,11 @@ function App({ path }) {
   return <StaticRouter path={path}>{/* Your app */}</StaticRouter>;
 }
 ```
+
+#### Props
+
+- `path` - The static path to use.
+- `base` - The path the app is served under, e.g. `"/members"`.
 
 ### Routes
 
@@ -131,7 +150,6 @@ import { Routes, Route } from '@bedrockio/router';
 
 - `exact` - When `true`, the route path must match exactly. Useful for the root
   path.
-- `subdomain` - Match routes based on subdomain (e.g., `subdomain="admin"`)
 
 ### Route
 
@@ -149,7 +167,6 @@ import { Route } from '@bedrockio/router';
   If omitted matched everything.
 - `render` - The component, element, or function to render when matched
 - `exact` - Whether to match the path exactly
-- `subdomain` - Subdomain to match
 
 #### Path Patterns
 

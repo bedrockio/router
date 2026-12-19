@@ -1,3 +1,5 @@
+import { toBrowserPath } from './base';
+import { useRouter } from './context';
 import useNavigate from './useNavigate';
 
 /**
@@ -12,6 +14,7 @@ import useNavigate from './useNavigate';
 export default function Link(props) {
   const { to, back, ...rest } = props;
 
+  const { base } = useRouter();
   const navigate = useNavigate();
 
   function canNavigate(evt) {
@@ -31,7 +34,7 @@ export default function Link(props) {
     if (canGoBack()) {
       href = getPreviousHref();
     } else {
-      href = to;
+      href = toBrowserPath(base, to);
     }
 
     return href;
@@ -45,7 +48,7 @@ export default function Link(props) {
       const { pathname, search, hash } = new URL(url);
       return pathname + search + hash;
     } else {
-      return to;
+      return toBrowserPath(base, to);
     }
   }
 

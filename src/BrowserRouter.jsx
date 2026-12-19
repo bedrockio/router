@@ -1,20 +1,26 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 
 import QueryParams from './QueryParams';
+import { toAppPath } from './base';
 import { RouterContext } from './context';
-import useNavigate from './useNavigate';
+import { createNavigate } from './navigation';
 
 /**
  * Browser router using history API.
  *
  * @typedef {Object} BrowserRouterProps
  * @property {React.ReactElement} children
+ * @property {string} [base] - The path the app is served under, e.g. "/members".
  * @param {BrowserRouterProps} props
  */
 export default function BrowserRouter(props) {
-  const [location, setLocation] = useState(getLocation);
+  const { base, children } = props;
 
-  const navigate = useNavigate();
+  const navigate = useMemo(() => {
+    return createNavigate(base);
+  }, [base]);
+
+  const [location, setLocation] = useState(getLocation);
 
   // Using layout effect here so that the router can be
   // ready for navigation when child routes are mounted.
@@ -41,6 +47,7 @@ export default function BrowserRouter(props) {
   function getLocation() {
     return {
       ...window.location,
+      pathname: toAppPath(base, window.location.pathname),
       state: window.history.state,
     };
   }
@@ -59,8 +66,14 @@ export default function BrowserRouter(props) {
   }, [location]);
 
   return (
-    <RouterContext.Provider value={{ location, query }}>
-      {props.children}
-    </RouterContext.Provider>
+    <RouterContext
+      value={{
+        location,
+        navigate,
+        query,
+        base,
+      }}>
+      {children}
+    </RouterContext>
   );
 }

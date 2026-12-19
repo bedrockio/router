@@ -29,7 +29,7 @@ export default function Routes(props) {
   const routes = useMemo(() => {
     return Children.toArray(children).map((node) => {
       // @ts-ignore
-      let { path = '*', exact = false, subdomain } = node.props;
+      let { path = '*', exact = false } = node.props;
 
       path = path.replace(OPTIONAL_REG, '{/:$1}');
 
@@ -43,17 +43,9 @@ export default function Routes(props) {
         path += 'splat';
       }
 
-      const matchPath = match(path, {
+      const matcher = match(path, {
         end: exact,
       });
-
-      const matchSubdomain = getSubdomainMatcher(subdomain);
-
-      // Note to support NavLink the matcher must
-      // take the pathname as the first agument.
-      const matcher = (pathname, hostname) => {
-        return matchPath(pathname) || matchSubdomain(hostname);
-      };
 
       return {
         node,
@@ -72,18 +64,18 @@ export default function Routes(props) {
   const { node } = route;
 
   return (
-    <RouterContext.Provider value={{ ...parent, current: route }}>
+    <RouterContext value={{ ...parent, current: route }}>
       {cloneElement(node, {
         children: getElementForNode(node),
       })}
-    </RouterContext.Provider>
+    </RouterContext>
   );
 }
 
 function matchRoute(routes, location) {
-  const { pathname, hostname } = location;
+  const { pathname } = location;
   for (let route of routes) {
-    const match = route.matcher(pathname, hostname);
+    const match = route.matcher(pathname);
     if (match) {
       return {
         ...route,
@@ -91,15 +83,6 @@ function matchRoute(routes, location) {
       };
     }
   }
-}
-
-function getSubdomainMatcher(subdomain) {
-  return (hostname) => {
-    if (!subdomain) {
-      return false;
-    }
-    return hostname.split('.')[0] === subdomain;
-  };
 }
 
 function getElementForNode(node) {
