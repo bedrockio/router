@@ -8,11 +8,12 @@ import useNavigate from './useNavigate';
  * @typedef {Object} LinkProps
  * @property {string} to - The path to link to.
  * @property {boolean} [back] - Attempt to navigate back with navigation.back.
+ * @property {boolean} [keepScroll] - Leave the page scrolled where it is.
  * @property {Function} [onClick] - An additional onClick handler
  * @param {LinkProps & React.HTMLAttributes<HTMLAnchorElement>} props
  */
 export default function Link(props) {
-  const { to, back, ...rest } = props;
+  const { to, back, keepScroll, ...rest } = props;
 
   const { base } = useRouter();
   const navigate = useNavigate();
@@ -59,6 +60,8 @@ export default function Link(props) {
 
       if (canGoBack()) {
         navigation.back();
+      } else if (keepScroll) {
+        navigate.withoutScroll(to);
       } else {
         navigate(to);
       }

@@ -1,7 +1,12 @@
 import { toBrowserPath } from './base';
 import history from './history';
 
-export function createNavigate(base) {
+/**
+ * @param {string} [base] - The path the app is served under.
+ * @param {(keepScroll: boolean) => void} [onNavigate] - Called just before each
+ * push or replace with whether to leave the page scrolled where it is.
+ */
+export function createNavigate(base, onNavigate) {
   /**
    * Pushes a new entry onto the session history stack.
    *
@@ -9,6 +14,18 @@ export function createNavigate(base) {
    * @param {any} [state] The state object associated with the new history entry.
    */
   function navigate(path, state) {
+    onNavigate?.(false);
+    history.pushState(state, undefined, toBrowserPath(base, path));
+  }
+
+  /**
+   * Pushes a new entry, leaving the page scrolled where it is.
+   *
+   * @param {string} [path] A new URL or path to show in the address bar.
+   * @param {any} [state] The state object associated with the new history entry.
+   */
+  function withoutScroll(path, state) {
+    onNavigate?.(true);
     history.pushState(state, undefined, toBrowserPath(base, path));
   }
 
@@ -47,6 +64,7 @@ export function createNavigate(base) {
    * @param {any} [state] The state object associated with the new history entry.
    */
   function replace(path, state) {
+    onNavigate?.(false);
     history.replaceState(state, undefined, toBrowserPath(base, path));
   }
 
@@ -54,6 +72,7 @@ export function createNavigate(base) {
   navigate.back = back;
   navigate.forward = forward;
   navigate.replace = replace;
+  navigate.withoutScroll = withoutScroll;
 
   return navigate;
 }

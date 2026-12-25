@@ -97,7 +97,9 @@ function App() {
 }
 ```
 
-Automatically scrolls to top on navigation and listens to history changes.
+Listens to history changes and scrolls to the top on navigation, except when
+going back or forward, where the browser restores the scroll position, or when
+using `navigate.withoutScroll` or a `Link` with `keepScroll`.
 
 #### Props
 
@@ -199,6 +201,11 @@ import { Link } from '@bedrockio/router';
 
 Prevents full page reload and uses the History API for navigation.
 
+#### Props
+
+- `keepScroll` - Leaves the page scrolled where it is, for example when a link
+  opens something over the current page.
+
 ### NavLink
 
 Navigation link with active state indication.
@@ -276,6 +283,9 @@ navigate('/about', { foo: 'bar' }); // with state
 // Replace current entry
 navigate.replace('/about');
 navigate.replace('/about', { foo: 'bar' }); // with state
+
+// Leave the page scrolled where it is
+navigate.withoutScroll('/about');
 
 // Navigate through history
 navigate.back(); // Go back one entry

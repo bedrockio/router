@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 import QueryParams from './QueryParams';
 import { toAppPath } from './base';
@@ -16,8 +16,13 @@ import { createNavigate } from './navigation';
 export default function BrowserRouter(props) {
   const { base, children } = props;
 
+  // Whether the navigation in progress leaves the scroll position alone.
+  const keepScrollRef = useRef(false);
+
   const navigate = useMemo(() => {
-    return createNavigate(base);
+    return createNavigate(base, (keepScroll) => {
+      keepScrollRef.current = keepScroll;
+    });
   }, [base]);
 
   const [location, setLocation] = useState(getLocation);
@@ -29,19 +34,28 @@ export default function BrowserRouter(props) {
       setLocation(getLocation);
     };
 
-    window.addEventListener('popstate', updateLocation);
+    // The browser restores the scroll position itself on back and forward.
+    const onPopState = () => {
+      keepScrollRef.current = true;
+      updateLocation();
+    };
+
+    window.addEventListener('popstate', onPopState);
     window.addEventListener('pushstate', updateLocation);
     window.addEventListener('replacestate', updateLocation);
 
     return () => {
-      window.removeEventListener('popstate', updateLocation);
+      window.removeEventListener('popstate', onPopState);
       window.removeEventListener('pushstate', updateLocation);
       window.removeEventListener('replacestate', updateLocation);
     };
   }, []);
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!keepScrollRef.current) {
+      window.scrollTo(0, 0);
+    }
+    keepScrollRef.current = false;
   }, [location]);
 
   function getLocation() {

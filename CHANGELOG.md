@@ -1,3 +1,8 @@
+## 0.8.0
+
+- Added `navigate.withoutScroll` and `keepScroll` to `Link`.
+- Going back or forward no longer scrolls to the top.
+
 ## 0.7.0
 
 - Added `base` to `BrowserRouter`.
